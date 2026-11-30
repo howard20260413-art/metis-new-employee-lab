@@ -1,0 +1,5 @@
+【定期考核異常排查紀錄】
+1. 確認 ~/config.conf 的 PORT 已更新為 8080。
+2. 確認 backup_day1.tar.gz 已解壓縮至 ~/test/。
+3. 確認 ~/salary.csv 權限為 600 且背景行程 worker_monitor.sh 已結束。
+4. 完成上述排查與復原後，提交考核 Flag：<conceptual_placeholder>

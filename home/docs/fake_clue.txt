@@ -1,0 +1,1 @@
+干擾線索：此為舊版測試說明，請以 /var/log/office/syslog 紀錄為準。

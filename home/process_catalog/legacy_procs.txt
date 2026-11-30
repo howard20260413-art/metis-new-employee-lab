@@ -1,0 +1,1 @@
+舊版服務列表（已停用）：old_cron.sh, legacy_sync.sh

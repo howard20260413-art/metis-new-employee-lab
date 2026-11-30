@@ -1,21 +1,12 @@
 【新進員工入職通知與工作指引】
-歡迎加入團隊！請依照下列任務順序完成學習與操作：
-
-[第 1 題：連線打卡上班]
-確認目前登入身分（whoami）與所在路徑（pwd），完成報到打卡。
-
-[第 2～5 題：工作環境探索與檔案整理]
-- 第 2 題：探索家目錄與子目錄，找到 welcome.txt 並辨識干擾檔案。
-- 第 3 題：建立 working/ 目錄並建立 today_log.txt 寫入今日工作摘要（可使用 nano 或 vim）。
-- 第 4 題：將 welcome.txt 備份至 working/，並將 working/today_log.txt 改名為 daily_report.txt。
-- 第 5 題：清理暫存檔 temp.log 與空目錄 old_backup/（注意勿誤刪 docs/ 或 archive_ref/）。
-
-[第 6～10 題：日常維運與系統排查]
-- 第 6 題：檢視 /var/log/office/syslog 前後段紀錄，找出系統提示與線索。
-- 第 7 題：使用編輯器（nano / vim）或指令修改 ~/config.conf，將 PORT 調整為 8080。
-- 第 8 題：建立 test/ 目錄，將 working/ 打包壓縮為 backup_day1.tar.gz 並解壓縮至 test/。
-- 第 9 題：將 salary.csv 權限收斂為 600。
-- 第 10 題：查詢行程並終止異常背景行程 worker_monitor.sh。
-
-[綜合情境題：定期考核—異常排查與 Flag 回報]
-完成前 10 題後，依日誌與系統線索排查異常狀態，找出受改動機密檔案中的 Flag 並回報。
+歡迎加入研發維運部！請依序完成以下日常學習任務：
+1. 連線打卡上班：確認帳號（whoami）與路徑（pwd）。
+2. 探索環境：檢視家目錄與 docs/policy.txt 規範。
+3. 新增與改寫：建立 working/ 目錄與 today_log.txt 並寫入今日工作摘要（支援 vim / nano 中文編輯）。
+4. 複製與移動：備份 welcome.txt 至 working/，並將 today_log.txt 改名為 daily_report.txt。
+5. 清理刪除：移除 temp.log 與空目錄 old_backup/。
+6. 檢視日誌：使用 head 與 tail 檢查 /var/log/office/syslog 前後段關鍵紀錄。
+7. 編輯設定：將 ~/config.conf 的服務 PORT 改為 8080。
+8. 打包備份：將 working/ 打包為 backup_day1.tar.gz 並解壓至 test/。
+9. 權限收斂：將 ~/salary.csv 權限設為 600。
+10. 行程排查：比對 ~/process_catalog/ 白名單，終止未授權的背景異常行程。

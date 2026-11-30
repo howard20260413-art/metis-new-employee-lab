@@ -1,0 +1,4 @@
+# 公司核准背景常駐服務清單
+health_check.sh   - 系統健康度定期檢查
+log_rotator.sh    - 系統日誌輪替服務
+backup_agent.sh   - 內部備份代理程式

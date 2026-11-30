@@ -1,25 +1,41 @@
-# METIS Linux 基礎關卡：新進員工 10 任務與定期考核
-# 平台會讓容器保持運作（keep_alive），所以這裡不需要 CMD。
 FROM debian:stable-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    procps tar gzip grep sed vim nano coreutils findutils \
+    locales procps tar gzip grep sed vim nano coreutils findutils \
+    && sed -i 's/# C.UTF-8 UTF-8/C.UTF-8 UTF-8/' /etc/locale.gen \
+    && locale-gen \
     && rm -rf /var/lib/apt/lists/* \
     && useradd -m -s /bin/bash student
 
-# 建立工作目錄、干擾目錄與模擬日誌目錄
-RUN mkdir -p /home/student/old_backup /home/student/docs /home/student/archive_ref /home/student/.system_audit /var/log/office \
-    && chown -R student:student /home/student /var/log/office
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
 
-# 複製一般工作檔案、干擾檔與參考文件
+# 設定 vim 與 nano 預設 UTF-8 編碼避免中文亂碼
+RUN echo "set encoding=utf-8\nset fileencodings=utf-8,ucs-bom,big5,latin1" >> /etc/vim/vimrc.local \
+    && echo "set utf8" >> /etc/nanorc
+
+RUN mkdir -p /home/student/old_backup /home/student/docs /home/student/archive_ref \
+    /home/student/process_catalog /home/student/.daemons /var/log/office /var/tmp/.incident_drop \
+    && chown -R student:student /home/student /var/log/office /var/tmp/.incident_drop
+
 COPY --chown=student:student --chmod=0644 home/welcome.txt home/temp.log home/config.conf home/salary.csv home/notes_draft.txt /home/student/
 COPY --chown=student:student --chmod=0644 home/docs/ /home/student/docs/
 COPY --chown=student:student --chmod=0644 home/archive_ref/ /home/student/archive_ref/
+COPY --chown=student:student --chmod=0644 home/process_catalog/ /home/student/process_catalog/
 COPY --chown=student:student --chmod=0644 home/syslog /var/log/office/syslog
+COPY --chown=student:student --chmod=0755 home/.daemons/ /home/student/.daemons/
 
-# 複製考核線索檔案與模擬背景檢查腳本
-COPY --chown=student:student --chmod=0644 home/.system_audit/audit_clue.txt /home/student/.system_audit/audit_clue.txt
-COPY --chown=student:student --chmod=0755 home/.system_audit/worker_monitor.sh /home/student/.system_audit/worker_monitor.sh
+# 製作綜合情境題專用的受竄改封存包裹（內含權限 000 與 Base64 編碼的機密稽核檔）
+COPY --chown=student:student incident_stage/ /tmp/incident_build/
+RUN chmod 000 /tmp/incident_build/secret_audit.dat \
+    && chmod 0644 /tmp/incident_build/decoy_readme.txt \
+    && tar -czf /var/tmp/.incident_drop/leaked_bundle.tar.gz -C /tmp/incident_build . \
+    && chown student:student /var/tmp/.incident_drop/leaked_bundle.tar.gz \
+    && rm -rf /tmp/incident_build
 
-# 啟動模擬背景行程供進程排查練習
-RUN echo 'pgrep -f "worker_monitor.sh" >/dev/null || (nohup /home/student/.system_audit/worker_monitor.sh >/dev/null 2>&1 &)' >> /etc/bash.bashrc
+# 啟動 3 個白名單正常行程 + 1 個未授權異常行程
+RUN cat << 'EOF' >> /etc/bash.bashrc
+for daemon in health_check.sh log_rotator.sh backup_agent.sh sync_shadow_dump.sh; do
+    pgrep -f "$daemon" >/dev/null || (nohup /home/student/.daemons/$daemon >/dev/null 2>&1 &)
+done
+EOF

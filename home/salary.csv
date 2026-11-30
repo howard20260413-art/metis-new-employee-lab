@@ -1,3 +1,3 @@
-id,role,note
-101,analyst,standard_band
-102,engineer,standard_band
+id,role,band
+101,analyst,L1
+102,engineer,L2

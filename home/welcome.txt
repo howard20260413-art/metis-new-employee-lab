@@ -1,12 +1,21 @@
 【新進員工入職通知與工作指引】
-歡迎加入研發維運部！請依序完成以下日常學習任務：
-1. 連線打卡上班：確認帳號（whoami）與路徑（pwd）。
-2. 探索環境：檢視家目錄與 docs/policy.txt 規範。
-3. 新增與改寫：建立 working/ 目錄與 today_log.txt 並寫入今日工作摘要（支援 vim / nano 中文編輯）。
-4. 複製與移動：備份 welcome.txt 至 working/，並將 today_log.txt 改名為 daily_report.txt。
-5. 清理刪除：移除 temp.log 與空目錄 old_backup/。
-6. 檢視日誌：使用 head 與 tail 檢查 /var/log/office/syslog 前後段關鍵紀錄。
-7. 編輯設定：將 ~/config.conf 的服務 PORT 改為 8080。
-8. 打包備份：將 working/ 打包為 backup_day1.tar.gz 並解壓至 test/。
-9. 權限收斂：將 ~/salary.csv 權限設為 600。
+歡迎加入研發維運部！請依照公司 SOP 完成以下日常作業：
+
+[報到確認：連線打卡上班]
+1. 連線打卡上班：請確認帳號（whoami）與家目錄路徑（pwd）。
+
+[階段一：基礎檔案與目錄整理]
+2. 探索家目錄與隱藏檔案（ls -la），閱讀本手冊與注意事項與 docs/policy.txt 規範。
+3. 建立 working/ 工作目錄，在其中建立今日工作日誌 today_log.txt並寫入今日工作摘要。
+4. 將 welcome.txt 複製備份至 working/，並將 working/today_log.txt 依規範改名為 daily_report.txt。
+5. 清理家目錄下無用的暫存檔 temp.log 與空目錄 old_backup/。
+
+[階段二：日誌、組態、備份、權限與進程維運]
+6. 使用 head 與 tail 檢查系統日誌 /var/log/office/syslog 紀錄，找出異常線索。
+7. 依日誌提示，修改 ~/config.conf 中的服務連接埠。
+8. 將 working/ 目錄打包壓縮為 backup_day1.tar.gz，並解壓縮至新建的 test/ 目錄。
+9. 將機密薪資表 salary.csv 的檔案權限收斂為僅擁有者可讀寫。
 10. 行程排查：比對 ~/process_catalog/ 白名單，終止未授權的背景異常行程。
+
+
+完成後將進行員工考核~ 請務必熟悉以上操作 (建議經常查看辦公室內的便條紙~)

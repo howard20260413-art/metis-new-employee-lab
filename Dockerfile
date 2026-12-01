@@ -1,7 +1,7 @@
 FROM debian:stable-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    sudo timedatectl file locales procps tar gzip grep sed vim nano coreutils findutils \
+    sudo file locales procps tar gzip grep sed vim nano coreutils findutils \
     && sed -i 's/# C.UTF-8 UTF-8/C.UTF-8 UTF-8/' /etc/locale.gen \
     && locale-gen \
     && rm -rf /var/lib/apt/lists/* \
